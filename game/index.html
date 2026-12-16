@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Worlds — Spot the Difference</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='32' cy='50' r='26' fill='%234cc9f0'/%3E%3Ccircle cx='68' cy='50' r='26' fill='%23ffd166'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="board" width="1280" height="720" aria-label="Twin Worlds spot the difference game board"></canvas>
+  <nav id="controls" aria-label="Game controls">
+    <button id="btn-hint" type="button">💡 Hint <span id="hint-count">3</span> <kbd>H</kbd></button>
+    <button id="btn-lens" type="button">🔍 Magnifier <kbd>M</kbd></button>
+    <button id="btn-pause" type="button">⏸ Pause <kbd>P</kbd></button>
+    <button id="btn-restart" type="button">↺ Restart <kbd>R</kbd></button>
+    <button id="btn-sound" type="button">🔊 Sound</button>
+    <button id="btn-next" type="button">Next scene ▶ <kbd>N</kbd></button>
+  </nav>
+  <p id="howto">Click a difference on <b>either</b> picture — or steer the twin crosshairs with
+    <kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd> / <kbd>WASD</kbd> and press <kbd>Enter</kbd>.
+    Wrong guesses cost 3 seconds. Find all 9 in each of the 10 scenes: 90 differences in total.</p>
+  <div id="testlog" hidden></div>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+/* Twin Worlds shell: dark gallery wall so the two bright panels carry the frame. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(1100px 520px at 50% -8%, #2b3a67 0%, rgba(43,58,103,0) 60%),
+    radial-gradient(800px 420px at 88% 108%, #173a3a 0%, rgba(23,58,58,0) 55%),
+    linear-gradient(180deg, #0d1226 0%, #111830 55%, #0a0f20 100%);
+  color: #eef2ff;
+  font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+}
+#stage {
+  width: min(1280px, 100vw);
+  padding: 10px 0 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+#board {
+  width: min(1280px, 100vw);
+  height: auto;
+  border-radius: 18px;
+  box-shadow: 0 24px 60px rgba(0,0,0,.55), 0 0 0 1px rgba(160,180,255,.18);
+  cursor: crosshair;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+#controls button {
+  appearance: none;
+  border: 1px solid rgba(170,190,255,.35);
+  background: linear-gradient(180deg, #26335e, #1a2447);
+  color: #eef2ff;
+  font: 600 15px/1 "Segoe UI", system-ui, sans-serif;
+  padding: 10px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0,0,0,.35);
+  transition: transform .08s ease, background .15s ease, border-color .15s ease;
+}
+#controls button:hover { background: linear-gradient(180deg, #31427a, #212f5c); transform: translateY(-1px); }
+#controls button:active { transform: translateY(1px) scale(.98); }
+#controls button:focus-visible { outline: 3px solid #ffd166; outline-offset: 2px; }
+#controls button[aria-pressed="true"] {
+  background: linear-gradient(180deg, #b7791f, #8a5a12);
+  border-color: #ffd166;
+  color: #fff8e6;
+}
+#controls button:disabled { opacity: .45; cursor: default; transform: none; }
+kbd {
+  font: 700 11px/1 ui-monospace, "Cascadia Mono", Consolas, monospace;
+  background: rgba(255,255,255,.14);
+  border: 1px solid rgba(255,255,255,.35);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  padding: 2px 5px;
+  margin-left: 4px;
+}
+#howto {
+  margin: 0;
+  max-width: 980px;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #b9c6ee;
+}
+#howto b { color: #ffd166; }
+#testlog {
+  white-space: pre-wrap;
+  font: 13px/1.5 ui-monospace, Consolas, monospace;
+  color: #9fe8b1;
+  max-width: 980px;
+}
+@media (max-width: 720px) {
+  #howto { font-size: 12.5px; padding: 0 10px; }
+  #controls button { font-size: 13px; padding: 8px 12px; }
+}
